@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS members (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  phone VARCHAR(15) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS loans (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  member_id INT NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  rate DECIMAL(5,2) NOT NULL,
+  months INT NOT NULL,
+  emi DECIMAL(12,2) NOT NULL,
+  paid INT NOT NULL DEFAULT 0,
+  status VARCHAR(10) NOT NULL DEFAULT 'PENDING',
+  approved_on DATE,
+  FOREIGN KEY (member_id) REFERENCES members(id)
+);
+CREATE TABLE IF NOT EXISTS repayments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  loan_id INT NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  penalty DECIMAL(12,2) NOT NULL,
+  paid_on DATE NOT NULL,
+  FOREIGN KEY (loan_id) REFERENCES loans(id)
+);
+CREATE TABLE IF NOT EXISTS loan_types (
+  loan_id INT PRIMARY KEY,
+  type VARCHAR(20) NOT NULL,
+  FOREIGN KEY (loan_id) REFERENCES loans(id)
+);
+CREATE TABLE IF NOT EXISTS credit_limits (
+  member_id INT PRIMARY KEY,
+  amount DECIMAL(12,2) NOT NULL,
+  FOREIGN KEY (member_id) REFERENCES members(id)
+);
